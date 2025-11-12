@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs - LifeSync</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+        
+        header {
+            background-color: #000;
+            border-bottom: 3px solid #ffd700;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+        
+        .btn-back {
+            background-color: #ffd700;
+            color: #000;
+            padding: 0.6rem 1.2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-back:hover {
+            background-color: #ffed4e;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .header-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .header-section h1 {
+            color: #ffd700;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .faq-container {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .faq-item {
+            background-color: #2a2a2a;
+            border-left: 4px solid #ffd700;
+            padding: 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .faq-item:hover {
+            background-color: #333;
+        }
+        
+        .faq-question {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: #ffd700;
+        }
+        
+        .faq-answer {
+            color: #ddd;
+            margin-top: 1rem;
+            display: none;
+            line-height: 1.8;
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        
+        footer {
+            background-color: #000;
+            border-top: 3px solid #ffd700;
+            padding: 2rem 0;
+            text-align: center;
+            color: #999;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">LifeSync - FAQs</div>
+        <a href="/dashboard" class="btn-back">← Back to Dashboard</a>
+    </header>
+
+    <div class="container">
+        <div class="header-section">
+            <h1>Frequently Asked Questions</h1>
+            <p>Find answers to common questions about LifeSync</p>
+        </div>
+
+        <div class="faq-container">
+            <div class="faq-item active">
+                <div class="faq-question">
+                    <span>What is LifeSync?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    LifeSync is an advanced health monitoring system designed to detect and track urinary tract infections (UTIs) in real-time. Our system uses cutting-edge sensor technology and medical algorithms to provide accurate results.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How does the UTI detection work?</span>
+                    <span class="faq-toggle">▶</span>
+                </div>
+                <div class="faq-answer">
+                    Our system analyzes urine samples by measuring leukocyte levels, nitrite presence, and pH balance. Using these indicators, our medical-grade algorithm determines the likelihood of UTI presence with high accuracy.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How often should I monitor?</span>
+                    <span class="faq-toggle">▶</span>
+                </div>
+                <div class="faq-answer">
+                    For preventive monitoring, we recommend weekly tests. If you experience symptoms, daily monitoring is advised. Always consult your doctor for personalized guidance.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What should I do if I get a positive result?</span>
+                    <span class="faq-toggle">▶</span>
+                </div>
+                <div class="faq-answer">
+                    A positive UTI result should be taken seriously. We recommend consulting a doctor immediately for proper diagnosis and treatment. The system will also send alerts to your designated caregiver.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Is my health data secure?</span>
+                    <span class="faq-toggle">▶</span>
+                </div>
+                <div class="faq-answer">
+                    Yes, we use enterprise-grade encryption and comply with all healthcare data protection regulations. Your personal health information is stored securely and never shared without your consent.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Can I access my historical data?</span>
+                    <span class="faq-toggle">▶</span>
+                </div>
+                <div class="faq-answer">
+                    You can access all your previous test results, trends, and reports from the Test History section of your dashboard.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 LifeSync Health Monitoring System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

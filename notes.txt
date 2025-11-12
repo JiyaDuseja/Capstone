@@ -1,0 +1,3 @@
+username=jiyaduseja2004_db_user
+pass=ahARmDo3klqKc2pO
+mongodb+srv://jiyaduseja2004_db_user:ahARmDo3klqKc2pO@burndetector.vzfo0hd.mongodb.net/?appName=burndetector

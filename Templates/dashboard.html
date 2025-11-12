@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - LifeSync</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+        
+        header {
+            background-color: #000;
+            border-bottom: 3px solid #ffd700;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+        
+        .user-menu {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+        
+        .btn-logout {
+            background-color: #ffd700;
+            color: #000;
+            font-weight: bold;
+        }
+        
+        .btn-logout:hover {
+            background-color: #ffed4e;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .welcome {
+            background-color: #2a2a2a;
+            border-left: 4px solid #ffd700;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+        
+        .welcome h1 {
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background-color: #2a2a2a;
+            border: 2px solid #ffd700;
+            border-radius: 5px;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .card h2 {
+            color: #ffd700;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .card .value {
+            font-size: 2rem;
+            color: #ffd700;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        
+        .card .label {
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .status {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+        
+        .status-positive {
+            background-color: #dc3545;
+            color: #fff;
+        }
+        
+        .status-negative {
+            background-color: #28a745;
+            color: #fff;
+        }
+        
+        .status-mild {
+            background-color: #ffc107;
+            color: #000;
+        }
+        
+        .nav-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .nav-btn {
+            background-color: #ffd700;
+            color: #000;
+            padding: 1rem;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background-color: #ffed4e;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">LifeSync Dashboard</div>
+        <div class="user-menu">
+            <span>Welcome, {{ patientname }}!</span>
+            <a href="/logout" class="btn btn-logout">Logout</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="welcome">
+            <h1>Your Health Overview</h1>
+            <p>Latest UTI Monitoring Results</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h2>Leukocytes</h2>
+                <div class="value">{{ leukocytes }}</div>
+                <div class="label">White Blood Cell Count</div>
+            </div>
+            
+            <div class="card">
+                <h2>Nitrite</h2>
+                <div class="value">{{ nitrite }}</div>
+                <div class="label">Bacterial Presence</div>
+            </div>
+            
+            <div class="card">
+                <h2>pH Level</h2>
+                <div class="value">{{ ph }}</div>
+                <div class="label">Urine Acidity</div>
+            </div>
+            
+            <div class="card">
+                <h2>UTI Result</h2>
+                <div style="margin-top: 1rem;">
+                    <div class="status status-positive">{{ uti }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="/user" class="nav-btn">📖 User Guide</a>
+            <a href="/notes" class="nav-btn">📝 Add Notes</a>
+            <a href="/displayPatientHistory" class="nav-btn">📊 Test History</a>
+            <a href="/displayNotification" class="nav-btn">🔔 Notifications</a>
+            <a href="/faqs" class="nav-btn">❓ FAQs</a>
+            <a href="/profile" class="nav-btn">👤 Profile</a>
+        </div>
+    </div>
+</body>
+</html>

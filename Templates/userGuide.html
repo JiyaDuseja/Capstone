@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Guide - LifeSync</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+        
+        header {
+            background-color: #000;
+            border-bottom: 3px solid #ffd700;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+        
+        .btn-back {
+            background-color: #ffd700;
+            color: #000;
+            padding: 0.6rem 1.2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-back:hover {
+            background-color: #ffed4e;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .header-section {
+            margin-bottom: 2rem;
+        }
+        
+        .header-section h1 {
+            color: #ffd700;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .guide-content {
+            background-color: #2a2a2a;
+            border-left: 4px solid #ffd700;
+            padding: 2rem;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+        
+        .guide-content h2 {
+            color: #ffd700;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        
+        .guide-content h2:first-child {
+            margin-top: 0;
+        }
+        
+        .guide-content h3 {
+            color: #ffed4e;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .guide-content ul,
+        .guide-content ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+        
+        .guide-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .guide-content p {
+            color: #ddd;
+            margin-bottom: 1rem;
+        }
+        
+        .warning {
+            background-color: #333;
+            border-left: 4px solid #ffed4e;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 3px;
+            color: #ffed4e;
+        }
+        
+        .tip {
+            background-color: #333;
+            border-left: 4px solid #ffd700;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 3px;
+            color: #ffd700;
+        }
+        
+        footer {
+            background-color: #000;
+            border-top: 3px solid #ffd700;
+            padding: 2rem 0;
+            text-align: center;
+            color: #999;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">LifeSync - User Guide</div>
+        <a href="/dashboard" class="btn-back">← Back to Dashboard</a>
+    </header>
+
+    <div class="container">
+        <div class="header-section">
+            <h1>User Guide</h1>
+            <p>Complete guide to using LifeSync Health Monitoring System</p>
+        </div>
+
+        <div class="guide-content">
+            <h2>Getting Started</h2>
+            <p>Welcome to LifeSync! This guide will help you navigate and utilize all the features of our health monitoring system.</p>
+
+            <h3>1. Creating Your Account</h3>
+            <ul>
+                <li>Click "Sign Up" on the home page</li>
+                <li>Fill in your personal information accurately</li>
+                <li>Set a strong password</li>
+                <li>Add your caregiver's contact information</li>
+                <li>Verify your email address</li>
+            </ul>
+
+            <h3>2. Logging In</h3>
+            <ul>
+                <li>Use your registered email address</li>
+                <li>Enter your password</li>
+                <li>Click "Login"</li>
+                <li>You'll be taken to your personal dashboard</li>
+            </ul>
+
+            <h2>Dashboard Features</h2>
+
+            <h3>Viewing Your Health Metrics</h3>
+            <p>Your dashboard displays your latest UTI test results including:</p>
+            <ul>
+                <li><strong>Leukocytes:</strong> White blood cell count indicator</li>
+                <li><strong>Nitrite:</strong> Bacterial presence indicator</li>
+                <li><strong>pH Level:</strong> Urine acidity measurement</li>
+                <li><strong>UTI Result:</strong> Overall assessment</li>
+            </ul>
+
+            <div class="tip">
+                💡 <strong>Tip:</strong> Check your dashboard regularly to monitor trends in your health metrics.
+            </div>
+
+            <h3>Test History</h3>
+            <p>View all your previous test results and track changes over time. This helps identify patterns and trends in your health.</p>
+
+            <h3>Add Notes</h3>
+            <p>Keep personal health notes about your symptoms, medications, and observations. These notes can be shared with your healthcare provider.</p>
+
+            <div class="warning">
+                ⚠️ <strong>Warning:</strong> If you receive a positive UTI result, contact your doctor immediately.
+            </div>
+
+            <h2>Profile Management</h2>
+
+            <h3>Updating Your Information</h3>
+            <ul>
+                <li>Go to Profile from the dashboard</li>
+                <li>Click "Edit Profile"</li>
+                <li>Update your information</li>
+                <li>Save changes</li>
+            </ul>
+
+            <h3>Changing Your Password</h3>
+            <ul>
+                <li>Go to Profile</li>
+                <li>Click "Change Password"</li>
+                <li>Enter your current password</li>
+                <li>Enter your new password twice</li>
+                <li>Confirm changes</li>
+            </ul>
+
+            <h2>Notifications & Alerts</h2>
+            <p>LifeSync sends alerts to your registered caregiver when significant health events occur. You can view all notifications in the Notifications section.</p>
+
+            <h3>Understanding Alerts</h3>
+            <ul>
+                <li>Positive UTI detection triggers an immediate alert</li>
+                <li>Your caregiver receives email notifications</li>
+                <li>All alerts are logged for your records</li>
+            </ul>
+
+            <h2>Frequently Asked Questions</h2>
+            <p>For more information, visit our FAQs section from the dashboard.</p>
+
+            <div class="tip">
+                💡 <strong>Tip:</strong> Bookmark this guide for quick reference.
+            </div>
+
+            <h2>Support & Help</h2>
+            <p>If you need additional assistance, please contact our support team through the contact information on our website.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 LifeSync Health Monitoring System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

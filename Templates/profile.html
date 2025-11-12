@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - LifeSync</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+        
+        header {
+            background-color: #000;
+            border-bottom: 3px solid #ffd700;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+        
+        .btn-back {
+            background-color: #ffd700;
+            color: #000;
+            padding: 0.6rem 1.2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-back:hover {
+            background-color: #ffed4e;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-header h1 {
+            color: #ffd700;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background-color: #ffd700;
+            border-radius: 50%;
+            margin: 1rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #000;
+        }
+        
+        .profile-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .profile-section {
+            background-color: #2a2a2a;
+            border: 2px solid #ffd700;
+            border-radius: 5px;
+            padding: 2rem;
+        }
+        
+        .profile-section h2 {
+            color: #ffd700;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #ffd700;
+            padding-bottom: 0.5rem;
+        }
+        
+        .info-row {
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid #444;
+        }
+        
+        .info-label {
+            color: #ffd700;
+            font-weight: bold;
+        }
+        
+        .info-value {
+            color: #ddd;
+            text-align: right;
+        }
+        
+        .button-group {
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .btn-primary {
+            background-color: #ffd700;
+            color: #000;
+        }
+        
+        .btn-primary:hover {
+            background-color: #ffed4e;
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: #ffd700;
+            border: 2px solid #ffd700;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #ffd700;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">LifeSync - Profile</div>
+        <a href="/dashboard" class="btn-back">← Back to Dashboard</a>
+    </header>
+
+    <div class="container">
+        <div class="profile-header">
+            <h1>Patient Profile</h1>
+            <div class="profile-avatar">👤</div>
+            <p style="color: #ffd700; font-size: 1.2rem;">{{ patientName }}</p>
+        </div>
+
+        <div class="profile-content">
+            <div class="profile-section">
+                <h2>Personal Information</h2>
+                <div class="info-row">
+                    <span class="info-label">Name:</span>
+                    <span class="info-value">{{ patientName }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Age:</span>
+                    <span class="info-value">{{ patientAge }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Gender:</span>
+                    <span class="info-value">{{ patientGender }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Blood Group:</span>
+                    <span class="info-value">{{ patientBloodGroup }}</span>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h2>Contact Information</h2>
+                <div class="info-row">
+                    <span class="info-label">Email:</span>
+                    <span class="info-value">{{ email }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Contact:</span>
+                    <span class="info-value">{{ contact }}</span>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h2>Caregiver Information</h2>
+                <div class="info-row">
+                    <span class="info-label">Caregiver Name:</span>
+                    <span class="info-value">{{ caregiver }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Relation:</span>
+                    <span class="info-value">{{ relation }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group" style="margin-top: 3rem;">
+            <a href="/edit-profile" class="btn btn-primary">✏️ Edit Profile</a>
+            <a href="/change-password" class="btn btn-secondary">🔐 Change Password</a>
+            <a href="/dashboard" class="btn btn-secondary">← Back</a>
+        </div>
+    </div>
+</body>
+</html>
