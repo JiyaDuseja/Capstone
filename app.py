@@ -12,7 +12,9 @@ app.secret_key = "secretsessionkey"
 
 client= MongoClient("mongodb+srv://jiyaduseja2004_db_user:ahARmDo3klqKc2pO@burndetector.vzfo0hd.mongodb.net/?appName=burndetector")
 db = client["burn_detector"]
-collection = db["ouchie"]     #for patient data
+collectionPatient = db["ouchie_patient"]
+collectionDoctor = db["ouchie_doctor"]  
+#for patient data
 # sensor_collection = db["LifeSync-sensor-module-data"]   #for sensor data  
 # email_collection = db["LifeSync-notifications"] 
 
@@ -20,75 +22,119 @@ collection = db["ouchie"]     #for patient data
 def home():
     return render_template('index.html')
 
-@app.route('/login', methods = ['POST'])
-def login():
+@app.route('/goToPatientLogin')
+def goToPatientLogin():
+    return render_template('patientLogin.html')
 
+@app.route('/goToDoctorLogin')
+def goToDoctorLogin():
+    return render_template('doctorLogin.html')
+
+@app.route('/patientLogin', methods = ['POST'])
+def patientLogin():
     email = request.form['Useremail']
     password = request.form['Userpassword']
-
-    user = collection.find_one({"email" : email , "password": password})
+    user = collectionPatient.find_one({"email" : email , "password": password})
 
     if user:
-        session['email'] = user['email']
-        session['name'] = user['name']
-        session['age'] = user['age']
-        session['gender'] = user['gender']
-        session['bloodGroup'] = user['bloodGroup']
-        session['relation'] = user['relation']
-        session['DoctorName'] = user['DoctorName']
-        session['contact'] = user['contact']
+        email = session['email'] = user['email']
+        name = session['name'] = user['name']
+        age = session['age'] = user['age']
+        gender = session['gender'] = user['gender']
+        bloodGroup = session['bloodgroup'] = user['bloodgroup']
+        doctor = session['DoctorName'] = user['doctor_assigned']
+        contact = session['contact'] = user['contact']
+        caregiver = session['caregiver'] = user['caregiver']
 
-        return redirect(url_for('dashboard'))
+        return render_template('patientDashboard.html',patientName = name,patientAge = age, patientGender = gender, bloodGroup = bloodGroup, doctorAssigned = doctor, careGiver = caregiver, contact = contact)
+    
     else:
         return redirect(url_for('home'))
     
-@app.route('/dashboard')
-def dashboard():
-    # if 'email' in session:
-    #     # latest_data = sensor_collection.find_one(sort=[("timestamp",-1)])
-    #     # if latest_data:
-    #     #     # leukocytes_data = latest_data["leukocytes"]
-    #     #     # nitrite_data = latest_data["nitrite"]
-    #     #     # ph_data = latest_data["ph"]
-    #     #     # uti_result = latest_data["result"]
+@app.route('/doctorLogin', methods = ['POST'])
+def doctorLogin():
+    docEmail = request.form['doctorEmail']
+    docPassword = request.form['doctorPassword']
 
-    #     # else:
-    #     #     leukocytes_data = nitrite_data = ph_data = uti_result = "No data"
-    #     # return render_template('dashboard.html', patientname = session.get("name"), leukocytes = leukocytes_data, nitrite = nitrite_data, ph = ph_data, uti = uti_result)
+    doctor = collectionDoctor.find_one({"email" : docEmail, "password": docPassword})
+    
+    if doctor:
+        docEmail = session['docEmail'] = doctor['email']
+        docName = session['docName'] = doctor['name']
+        docID = session['docID'] = doctor['docid']
+        
+        return render_template('doctorDashboard.html',docEmail = docEmail, docName = docName, docID = docID)
+    
 
-    # else:
+    else:
         return redirect(url_for('home'))
+    
+@app.route('/faq')
+def faq():
+    return render_template('faq.html')
+
+@app.route('/userGuide')
+def userGuide():
+    return render_template('userGuide.html')
+
+@app.route('/viewProfile')
+def viewProfile():
+    if 'email' in session:
+        return render_template('profile.html',
+            patientName = session.get("name"), 
+            patientAge = session.get("age"), 
+            patientBloodGroup = session.get("bloodgroup"), 
+            patientGender = session.get("gender"), 
+            patientDoctor = session.get("doctor_assigned"),
+            email = session.get("email"), 
+            contact = session.get("contact"),   
+            caregiver = session.get("caregiver")
+        )
+    
+@app.route('/viewReports')
+def viewReports():
+    return render_template("doctorReports.html")
+
+@app.route('/doctorDashboard')
+def doctorDashboard():
+    return render_template('doctorDashboard.html')
+
+@app.route('/displaySignupForm')
+def displaySignupForm():
+    return render_template('patientSignup.html')
+
+@app.route('/patientSignup', methods = ['POST'])
+def patientSignup():
+
+    data = {
+            "name": request.form['name'],
+            "age": request.form['age'],
+            "gender": request.form['gender'],
+            "bloodgroup": request.form['bloodgroup'],
+            "contact": request.form['contact'],
+            "caregiver": request.form['caregiver'],
+            "doctor_assigned": request.form['doctor_assigned'],
+            "email": request.form['email'],
+            "password": request.form['password']
+        }
+
+    db.collectionPatient.insert_one(data)
+    print("Data written successfully.")
+
+    return render_template("patientLogin.html")
+    
+
+
+
+
+    
+    
+
     
 @app.route('/createaccount')
 def createaccount():
     return render_template('createaccount.html')
 
-@app.route('/register', methods = ["POST"])
-def register():
-    email = request.form["email"]
-    name = request.form["patientName"]
-    age = request.form["patientAge"]
-    password = request.form["password"]
-    contact = request.form["contactNumber"]
-    gender = request.form["gender"]
-    bloodGroup = request.form["bloodgroup"]
-    relation = request.form["relation"]
-    caregiverName = request.form["caregiver"]
-
-    collection.insert_one({
-        "name" : name,
-        "age" : age,
-        "email" : email,
-        "password" : password,
-        "contact" : contact,
-        "gender" : gender,
-        "bloodGroup" : bloodGroup,
-        "relation" : relation,
-        "caregiverName" : caregiverName
-    })
-
-    flash("Account created. Please sign in with new account.")
-    return redirect(url_for('home'))
 
 @app.route('/createNewPassword', methods = ['POST'])
 def createNewPassword():
@@ -143,42 +189,16 @@ def profile():
     
 @app.route('/backToDashboard')
 def backToDashboard():
-    return redirect(url_for('dashboard'))
+    return redirect(url_for('patientDashboard'))
 
-@app.route('/faqs')
-def faqs():
-    return render_template('faq.html')
-
-@app.route('/user')
-def user():
-    return render_template('userGuide.html')
-
-@app.route('/notes')
-def notes():
-    return render_template('addNotes.html')
+@app.route('/patientDashboard')
+def patientDashboard():
+    return render_template('patientDashboard.html')
 
 
-def detect_uti(data): #helper function to detect uti
 
-    #extract status and values
-    leukocyte_status = data["leukocytes"]["status"]
-    nitrite_status = data["nitrite"]["status"]
-    ph_value = data["ph"]["value"]
 
-    if leukocyte_status == "Positive" and nitrite_status == "Negative":
-        return "Possible risk of UTI. Indicative of inflammation"
-    
-    elif leukocyte_status == "Negative" and nitrite_status == "Positive":
-        return "Possible risk of UTI. Possible bacterial presence without inflammation."
-    
-    elif nitrite_status == "Negative" and leukocyte_status == "Negative" and ph_value >= 8.0:
-        return "Mild risk of UTI"
-    
-    elif nitrite_status == "Positive" and leukocyte_status == "Postive" and ph_value >= 8.0:
-        return "Positive. UTI detected."
 
-    else:
-        return "Normal. No risk of UTI."
     
 def send_email_alert():
 

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - LifeSync</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: #000;
+            border-bottom: 3px solid #ffd700;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .dashboard-title {
+            color: #ffd700;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            background-color: #2a2a2a;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid #ffd700;
+        }
+        
+        .patient-photo {
+            flex-shrink: 0;
+        }
+        
+        .patient-photo img {
+            width: 150px;
+            height: 150px;
+            border-radius: 8px;
+            border: 3px solid #ffd700;
+            object-fit: cover;
+        }
+        
+        .upload-section {
+            margin-top: 1rem;
+        }
+        
+        .upload-btn {
+            background-color: #ffd700;
+            color: #000;
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .upload-btn:hover {
+            background-color: #ffed4e;
+        }
+        
+        .patient-info {
+            flex: 1;
+        }
+        
+        .patient-name {
+            font-size: 1.8rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        /* ---- NEW SECTION: ACTION BUTTONS ---- */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .action-btn {
+            background-color: #ffd700;
+            color: #000;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background-color: #ffed4e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .info-card {
+            background-color: #2a2a2a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #ffd700;
+        }
+        
+        .info-label {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        
+        .info-value {
+            color: #fff;
+            font-size: 1.3rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">LifeSync - Patient Dashboard</div>
+    </header>
+
+    <div class="container">
+        <h1 class="dashboard-title">Patient Profile</h1>
+        
+        <div class="dashboard-header">
+            <div class="patient-photo">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=patient123" alt="Patient Photo">
+                <div class="upload-section">
+                    <button class="upload-btn">Upload Photo</button>
+                </div>
+            </div>
+            
+            <div class="patient-info">
+                <div class="patient-name">{{patientName}}</div>
+            </div>
+        </div>
+
+        <!-- 🟡 New Buttons Section -->
+        <div class="action-buttons">
+            <button class="action-btn" onclick="window.location.href='/faq'">FAQs</button>
+            <button class="action-btn" onclick="window.location.href='/userGuide'">User Guide</button>
+            <button class="action-btn" onclick="window.location.href='/viewProfile'">View Full Profile</button>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-label">Age</div>
+                <div class="info-value">{{patientAge}}</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Gender</div>
+                <div class="info-value">{{patientGender}}</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Blood Group</div>
+                <div class="info-value">{{bloodGroup}}</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Doctor Assigned</div>
+                <div class="info-value">{{doctorAssigned}}</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Caregiver Name</div>
+                <div class="info-value">{{careGiver}}</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Contact Number</div>
+                <div class="info-value">{{contact}}</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

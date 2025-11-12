@@ -134,7 +134,7 @@
 <body>
     <header>
         <div class="logo">LifeSync - User Guide</div>
-        <a href="/dashboard" class="btn-back">← Back to Dashboard</a>
+        <button class="btn-back" id="backBtn" style="cursor: pointer;">← Back to Dashboard</button>
     </header>
 
     <div class="container">
@@ -234,4 +234,11 @@
         <p>&copy; 2025 LifeSync Health Monitoring System. All rights reserved.</p>
     </footer>
 </body>
+
+<script>
+        document.getElementById('backBtn').addEventListener('click', function(){
+            window.location.href = '/backToDashboard'
+        })
+</script>
+
 </html>

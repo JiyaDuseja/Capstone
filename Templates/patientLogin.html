@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Login - LifeSync</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+            background: linear-gradient(135deg, #000 0%, #2a2a2a 100%);
+            padding: 3rem;
+            border-radius: 8px;
+            border: 2px solid #ffd700;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.2);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        
+        .login-header h1 {
+            color: #ffd700;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-header p {
+            color: #ddd;
+            font-size: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.9rem;
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #ffd700;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #ffed4e;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 0.9rem;
+            background-color: #ffd700;
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+        
+        .login-btn:hover {
+            background-color: #ffed4e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #999;
+        }
+        
+        .login-footer a {
+            color: #ffd700;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .login-footer a:hover {
+            color: #ffed4e;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        
+        .back-link a {
+            color: #ffd700;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        
+        .back-link a:hover {
+            color: #ffed4e;
+        }
+
+               .btn {
+            background-color: #ffd700;
+            color: #000;
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>LifeSync</h1>
+            <p>Patient Login</p>
+        </div>
+        
+        <form method="POST" action="/patientLogin">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="Useremail" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="Userpassword" placeholder="Enter your password" required>
+            </div>
+            
+            <button type="submit" class="login-btn" id = "patientLoginButton" style = "cursor: pointer;">Login</button>
+        </form>
+        
+        <div class="login-footer">
+            <p>Don't have an account? <button id = "signup" style = "cursor: pointer;" class="btn">Sign Up</button>
+            <p><a href="/forgot-password">Forgot Password?</a></p>
+        </div>
+        
+        <div class="back-link">
+            <a href="/">← Back to Home</a>
+        </div>
+    </div>
+</body>
+
+<script>
+    document.getElementById("signup").addEventListener('click', function(){
+        window.location.href = '/displaySignupForm'
+    })
+</script>
+
+</html>

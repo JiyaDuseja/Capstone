@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LifeSync - UTI Health Monitoring System</title>
+    <title>LifeSync - Health Monitoring System</title>
     <style>
         * {
             margin: 0;
@@ -138,7 +138,89 @@
             color: #ffd700;
             margin-bottom: 1rem;
         }
-        
+
+        .stats-section {
+            background-color: #2a2a2a;
+            padding: 4rem 0;
+            margin-top: 2rem;
+            border-top: 3px solid #ffd700;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background-color: #1a1a1a;
+            border-radius: 5px;
+            border: 2px solid #ffd700;
+        }
+
+        .stat-box h3 {
+            color: #ffd700;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box p {
+            color: #ddd;
+            font-size: 1rem;
+        }
+
+        .about-section {
+            padding: 4rem 0;
+            background-color: #1a1a1a;
+        }
+
+        .about-section h2 {
+            color: #ffd700;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: #ffd700;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .about-text p {
+            color: #ddd;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .benefit-list {
+            list-style: none;
+        }
+
+        .benefit-list li {
+            color: #ffd700;
+            margin-bottom: 0.8rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .benefit-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
         footer {
             background-color: #000;
             border-top: 3px solid #ffd700;
@@ -146,6 +228,21 @@
             text-align: center;
             margin-top: 4rem;
             color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav a {
+                margin: 0 0.8rem;
+                font-size: 0.9rem;
+            }
         }
     </style>
 </head>
@@ -155,88 +252,112 @@
             <div class="logo">LifeSync</div>
             <nav>
                 <a href="#home">Home</a>
-                <a href="#user-login">User Login</a>
-                <a href="#doctor-login">Doctor Login</a>
+                <a href="#features">Features</a>
                 <a href="#about">About</a>
+                <a href="#contact">Contact</a>
             </nav>
         </div>
     </header>
 
+    <!-- Updated hero section with Patient Login and Doctor Login buttons -->
     <section class="hero" id="home">
         <div class="container">
             <h1>LifeSync Health Monitoring</h1>
             <p>Advanced UTI Detection & Monitoring System</p>
             <div class="button-group">
-                <a href="#user-login" class="btn btn-primary">User Login</a>
-                <a href="#doctor-login" class="btn btn-secondary">Doctor Dashboard</a>
+                <button class="btn btn-primary" style="cursor: pointer;" id = "patientLogin">Patient Login</button>
+                <button class="btn btn-primary" style="cursor: pointer;" id = "doctorLogin">Doctor Login</button>
             </div>
         </div>
     </section>
 
-    <section class="container">
+    <!-- Features Section -->
+    <section class="container" id="features">
         <div class="features">
             <div class="feature-card">
                 <h3>🔬 Real-time Monitoring</h3>
-                <p>Track your health metrics in real-time using our advanced sensor technology.</p>
+                <p>Track your health metrics in real-time using our advanced sensor technology and automated alerts.</p>
             </div>
             <div class="feature-card">
                 <h3>⚕️ Medical Grade Accuracy</h3>
-                <p>Get accurate UTI detection results with our proven algorithm.</p>
+                <p>Get accurate UTI detection results with our proven algorithm developed by medical professionals.</p>
             </div>
             <div class="feature-card">
                 <h3>📊 Comprehensive Reports</h3>
-                <p>Access detailed health reports and historical data analysis.</p>
+                <p>Access detailed health reports and historical data analysis for better healthcare decisions.</p>
             </div>
         </div>
     </section>
 
-    <section id="user-login" style="padding: 4rem 0; background-color: #2a2a2a; margin-top: 2rem;">
+    <!-- Added Statistics Section with dummy data -->
+    <section class="stats-section">
         <div class="container">
-            <h2 style="color: #ffd700; text-align: center; margin-bottom: 2rem;">Patient Login</h2>
-            <div style="max-width: 500px; margin: 0 auto; background-color: #1a1a1a; padding: 2rem; border-radius: 5px; border: 2px solid #ffd700;">
-                <form method="POST" action="/login">
-                    <div style="margin-bottom: 1.5rem;">
-                        <label style="display: block; color: #ffd700; margin-bottom: 0.5rem;">Email</label>
-                        <input type="email" name="Useremail" required style="width: 100%; padding: 0.8rem; background-color: #333; color: #fff; border: 1px solid #ffd700; border-radius: 3px;">
-                    </div>
-                    <div style="margin-bottom: 1.5rem;">
-                        <label style="display: block; color: #ffd700; margin-bottom: 0.5rem;">Password</label>
-                        <input type="password" name="Userpassword" required style="width: 100%; padding: 0.8rem; background-color: #333; color: #fff; border: 1px solid #ffd700; border-radius: 3px;">
-                    </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
-                </form>
-                <p style="text-align: center; margin-top: 1rem; color: #999;">
-                    Don't have an account? <a href="/createaccount" style="color: #ffd700; text-decoration: none;">Sign Up</a>
-                </p>
+            <h2 style="color: #ffd700; text-align: center; margin-bottom: 3rem; font-size: 2rem;">Why Choose LifeSync?</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <h3>50K+</h3>
+                    <p>Active Patients</p>
+                </div>
+                <div class="stat-box">
+                    <h3>500+</h3>
+                    <p>Healthcare Providers</p>
+                </div>
+                <div class="stat-box">
+                    <h3>98.5%</h3>
+                    <p>Accuracy Rate</p>
+                </div>
+                <div class="stat-box">
+                    <h3>24/7</h3>
+                    <p>Support Available</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="doctor-login" style="padding: 4rem 0;">
+    <!-- Added About Section with dummy content -->
+    <section class="about-section" id="about">
         <div class="container">
-            <h2 style="color: #ffd700; text-align: center; margin-bottom: 2rem;">Doctor Login</h2>
-            <div style="max-width: 500px; margin: 0 auto; background-color: #2a2a2a; padding: 2rem; border-radius: 5px; border: 2px solid #ffd700;">
-                <form method="POST" action="/doctor-login">
-                    <div style="margin-bottom: 1.5rem;">
-                        <label style="display: block; color: #ffd700; margin-bottom: 0.5rem;">Doctor ID</label>
-                        <input type="text" name="doctorId" required style="width: 100%; padding: 0.8rem; background-color: #333; color: #fff; border: 1px solid #ffd700; border-radius: 3px;">
-                    </div>
-                    <div style="margin-bottom: 1.5rem;">
-                        <label style="display: block; color: #ffd700; margin-bottom: 0.5rem;">Email</label>
-                        <input type="email" name="doctorEmail" required style="width: 100%; padding: 0.8rem; background-color: #333; color: #fff; border: 1px solid #ffd700; border-radius: 3px;">
-                    </div>
-                    <div style="margin-bottom: 1.5rem;">
-                        <label style="display: block; color: #ffd700; margin-bottom: 0.5rem;">Password</label>
-                        <input type="password" name="doctorPassword" required style="width: 100%; padding: 0.8rem; background-color: #333; color: #fff; border: 1px solid #ffd700; border-radius: 3px;">
-                    </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%;">Doctor Login</button>
-                </form>
+            <h2>About LifeSync</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Leading Health Technology</h3>
+                    <p>LifeSync is revolutionizing healthcare through innovative monitoring systems and real-time data analysis. Our platform connects patients with their healthcare providers seamlessly.</p>
+                    <p>With cutting-edge technology and a dedicated team of medical professionals, we ensure that every patient receives the best possible care and monitoring.</p>
+                    <ul class="benefit-list">
+                        <li>Instant health alerts and notifications</li>
+                        <li>Secure patient data encryption</li>
+                        <li>Multi-device synchronization</li>
+                        <li>Personalized health recommendations</li>
+                    </ul>
+                </div>
+                <div class="about-text" style="border-left: 4px solid #ffd700; padding-left: 2rem;">
+                    <h3>Our Mission</h3>
+                    <p>To empower individuals through accessible, accurate, and affordable health monitoring technology that bridges the gap between patients and healthcare professionals.</p>
+                    <h3 style="margin-top: 2rem;">Technology Stack</h3>
+                    <p>Built with the latest cloud technology, machine learning algorithms, and HIPAA-compliant security standards to ensure the highest quality of service and data protection.</p>
+                    <p style="margin-top: 1rem; color: #999; font-size: 0.9rem;">Trusted by over 2000 hospitals and clinics worldwide</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <footer>
+    <footer id="contact">
         <p>&copy; 2025 LifeSync Health Monitoring System. All rights reserved.</p>
+        <p style="margin-top: 1rem; color: #666;">For support, contact us at support@lifesync.com | Phone: +1-800-LIFESYNC</p>
     </footer>
+
+    <script>
+        document.getElementById("patientLogin").addEventListener('click', function(){
+            window.location.href = '/goToPatientLogin'
+        }
+        )
+
+        document.getElementById("doctorLogin").addEventListener('click', function(){
+            window.location.href = '/goToDoctorLogin'
+        }
+        )
+
+
+    </script>
 </body>
 </html>
