@@ -3,24 +3,179 @@ from pymongo import MongoClient
 from datetime import datetime
 import requests
 import smtplib
-from email.mime.text import MIMEText
-from email.mime.multipart import MIMEMultipart
+import numpy as np
+
+from tensorflow.keras.models import load_model
+import joblib
+from tensorflow.keras.preprocessing import image
+from werkzeug.utils import secure_filename
+import kagglehub
+
+
+import os
+
+
 #import bcrypt
 
 app = Flask(__name__)
 app.secret_key = "secretsessionkey"
 
+import os
+import subprocess
+from tensorflow.keras.models import Sequential, load_model
+from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense
+
+
+MODEL_DIR = 'model/final-bc/'
+
+# Paths
+STUDENT_MODEL_PATH = os.path.join(MODEL_DIR, 'burn_classifier_student.keras')  # or .h5 if you prefer
+META_LEARNER_PATH = os.path.join(MODEL_DIR, 'meta_learner.keras')
+ENSEMBLE_MODEL_PATH = os.path.join(MODEL_DIR, 'ensemble_meta_learner.joblib')
+
+
+def create_burn_classifier_model():
+    """Define CNN architecture exactly as trained."""
+    model = Sequential([
+        Conv2D(32, (3,3), activation='relu', input_shape=(224,224,3)),
+        MaxPooling2D(2,2),
+        Conv2D(64, (3,3), activation='relu'),
+        MaxPooling2D(2,2),
+        Flatten(),
+        Dense(128, activation='relu'),
+        Dense(3, activation='softmax')  # 3 burn classes
+    ])
+    return model
+
+
+def load_models():
+    # Load student CNN
+    if os.path.exists(STUDENT_MODEL_PATH):
+        try:
+            student_model = load_model(STUDENT_MODEL_PATH)
+            print("Student burn classifier loaded successfully.")
+        except Exception as e:
+            print("Failed to load student model:", e)
+            student_model = None
+    else:
+        print(f"Warning: {STUDENT_MODEL_PATH} not found!")
+        student_model = None
+
+    # Load meta-learner
+    if os.path.exists(META_LEARNER_PATH):
+        try:
+            meta_learner = load_model(META_LEARNER_PATH)
+            print("Meta-learner loaded successfully.")
+        except Exception as e:
+            print("Failed to load meta-learner:", e)
+            meta_learner = None
+    else:
+        print(f"Warning: {META_LEARNER_PATH} not found!")
+        meta_learner = None
+
+    # Load ensemble meta-learner (sklearn)
+    if os.path.exists(ENSEMBLE_MODEL_PATH):
+        try:
+            ensemble_meta_learner = joblib.load(ENSEMBLE_MODEL_PATH)
+            print("Ensemble meta-learner loaded successfully.")
+        except Exception as e:
+            print("Warning: Failed to load ensemble meta-learner (skipping).", e)
+            ensemble_meta_learner = None
+    else:
+        print(f"Warning: {ENSEMBLE_MODEL_PATH} not found. Skipping ensemble meta-learner.")
+        ensemble_meta_learner = None
+
+    return student_model, meta_learner, ensemble_meta_learner
+
+
+# Initialize models
+student_model, meta_learner, ensemble_meta_learner = load_models()
+
+
+
+
+
+
+
 client= MongoClient("mongodb+srv://jiyaduseja2004_db_user:ahARmDo3klqKc2pO@burndetector.vzfo0hd.mongodb.net/?appName=burndetector")
 db = client["burn_detector"]
 collectionPatient = db["ouchie_patient"]
 collectionDoctor = db["ouchie_doctor"]  
+reports = db["reports"]
 #for patient data
 # sensor_collection = db["LifeSync-sensor-module-data"]   #for sensor data  
 # email_collection = db["LifeSync-notifications"] 
 
+IMG_SIZE = (224, 224)
+CATEGORIES = ['First-degree', 'Second-degree', 'Third-degree']
+
+
+
+def predict_burn(img_path):
+    img = image.load_img(img_path, target_size=IMG_SIZE)
+    img_array = np.expand_dims(image.img_to_array(img) / 255.0, axis=0)
+    pred = student_model.predict(img_array)
+    burn_class = np.argmax(pred, axis=1)[0]
+    return CATEGORIES[burn_class]
+
+@app.route('/upload', methods=['POST'])
+def upload_image():
+    file = request.files['file']
+    email = session.get('email')  # Assuming user is logged in
+
+    if not file or not email:
+        return "No file or user session found", 400
+
+    filename = secure_filename(file.filename)
+    upload_path = os.path.join('static/uploads', filename)
+    os.makedirs('static/uploads', exist_ok=True)
+    file.save(upload_path)
+
+    # Predict burn degree
+    prediction = predict_burn(upload_path)
+
+    # Insert into MongoDB
+    reports.insert_one({
+        "email": email,
+        "image_path": upload_path,
+        "prediction": prediction,
+        "status": "unapproved"
+    })
+
+    return "Image uploaded successfully. Awaiting doctor approval."
+
+
 @app.route('/')
 def home():
     return render_template('index.html')
+
+
+
+#Trial run
+@app.route('/predict', methods=['POST'])
+def predict():
+        if 'file' not in request.files:
+            return jsonify({'error': 'No file uploaded'})
+
+        file = request.files['file']
+        if file.filename == '':
+            return jsonify({'error': 'No filename provided'})
+
+        try:
+        # Preprocess image
+            img = image.load_img(file, target_size=IMG_SIZE)
+            x = image.img_to_array(img)
+            x = np.expand_dims(x, axis=0)
+            x = x / 255.0  # Normalize to 0-1
+
+        # Predict
+            preds = student_model.predict(x)
+            burn_class = np.argmax(preds[0])
+            result = CATEGORIES[burn_class]
+
+            return jsonify({'burn_category': result})
+        except Exception as e:
+            return jsonify({'error': str(e)})
 
 @app.route('/goToPatientLogin')
 def goToPatientLogin():
@@ -93,11 +248,14 @@ def viewProfile():
     
 @app.route('/viewReports')
 def viewReports():
-    return render_template("doctorReports.html")
+    # Fetch all reports (or filter by status if needed)
+    reports_list = list(reports.find({"status": "unapproved"}))
+    return render_template("doctorReports.html", reports=reports_list)
 
 @app.route('/doctorDashboard')
 def doctorDashboard():
-    return render_template('doctorDashboard.html')
+    unapproved = list(reports.find({"status": "unapproved"}))
+    return render_template('doctorDashboard.html', reports=unapproved)
 
 @app.route('/displaySignupForm')
 def displaySignupForm():
@@ -118,7 +276,7 @@ def patientSignup():
             "password": request.form['password']
         }
 
-    db.collectionPatient.insert_one(data)
+    collectionPatient.insert_one(data)
     print("Data written successfully.")
 
     return render_template("patientLogin.html")
@@ -193,141 +351,7 @@ def backToDashboard():
 
 @app.route('/patientDashboard')
 def patientDashboard():
-    return render_template('patientDashboard.html')
-
-
-
-
-
-    
-def send_email_alert():
-
-    user_details = collection.find_one()
-    caregiver_email = user_details.get("email")
-    patient_name = user_details.get("name")
-    caregiver_name = user_details.get("caregiverName")
-
-    subject = "Urinary Tract Infection Positive Alert"
-
-    message = f"""Dear {caregiver_name},
-        The patient {patient_name} has tested positive for UTI. A more detailed report can be obtained from the dashboard. Please consult a doctor for further guidance.
-
-        Regards,
-        LifeSync Health Monitoring System.
-        """
-  
-
-    msg = MIMEMultipart()
-    msg["From"] = sender_email
-    msg["To"] = caregiver_email
-    msg["Subject"] = subject
-    msg.attach(MIMEText(message,"plain"))
-
-    try:
-            with smtplib.SMTP("smtp.gmail.com",587) as server:
-                server.starttls()
-                print("TLS started")
-                server.login(sender_email, sender_password)
-                print("Logged in with given credentials")
-                server.send_message(msg)
-                print("Mail sent.")
-                status = "Sent"
-                print("Email alert sent successfully.")
-
-    except Exception as e:
-            status = "Failed"
-            print("Error sending email alert.")
-
-    email_data = {
-            "timestamp" : datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            "status" : status,
-            "to" : caregiver_email,
-            "subject" : subject,
-            "message" : message.strip()
-        }
-
-    email_collection.insert_one(email_data)
-
-    return "Email sent successfully."
-
-
-
-@app.route('/upload', methods = ["POST"])
-def upload():
-    data = request.get_json()
-    print("Data received from ESP32 sensor module :", data)
-    if not data:
-        return jsonify({"error" :"No data received."})
-    
-    #extract parameters from the received data
-    leukocytes = data["leukocytes"]["status"]
-    nitrites = data["nitrite"]["status"]
-    ph = data["ph"]["value"]
-
-    uti_result = detect_uti(data) #call the uti detection function.
-
-    #call function to send alert in case of UTI detected.
-    #if "positive" in uti_result.lower():  
-    send_email_alert() 
-    
-
-    #creating record to be inserted into the mongo db collection
-    sensor_record = {
-        "leukocytes" : leukocytes,
-        "nitrite" : nitrites,
-        "ph" : ph,
-        "timestamp" : datetime.now(),
-        "result" : uti_result
-    }
-
-    sensor_collection.insert_one(sensor_record)
-
-    return jsonify({"message" : "Data written successfully."})
-
-
-
-@app.route('/fetch_latest_data')
-def fetch_latest_data():
-    latest_data = sensor_collection.find_one(sort=[("timestamp",-1)])
-
-    if not latest_data:
-        return jsonify({"message" : "No data retrieved from the database."})
-    
-    else:
-        latest_data["timestamp"] = latest_data["timestamp"].strftime("%Y-%m-%d %H:%M:%S")
-        latest_data["_id"] = str(latest_data["_id"])
-        response_data = {
-            "leukocytes" : latest_data["leukocytes"],
-            "nitrite" : latest_data["nitrite"],
-            "ph" : latest_data["ph"],
-            "result" : latest_data["result"]
-        }
-
-        return jsonify(response_data)
-    
-@app.route('/displayPatientHistory')
-def displayPatientHistory():
-    #fetch patient name and age
-    #fetch all previous uti result data
-    if 'email' in session:
-
-        #finding total number of documents in the collection
-        total_tests = sensor_collection.count_documents({})
-        sensor_data = list(sensor_collection.find().sort("timestamp",-1).limit(7))
-
-        for record in sensor_data:
-            record["_id"] = str(record["_id"])
-            record["timestamp"] = record["timestamp"].strftime("%d %b %Y, %I:%M %p")
-
-    return render_template('patientHistory.html', patientName = session.get("name"), patientAge = session.get("age"), totalTests = total_tests, recentTests = sensor_data)
-
-@app.route('/displayNotification')
-def displayNotification():
-    if 'email' in session:
-        total_alerts = email_collection.count_documents({})
-        notification_data = list(email_collection.find().sort("timestamp",-1).limit(7))
-    return render_template('notification.html', patientName = session.get("name"), caregiverName = session.get("caregiverName"),totalAlerts = total_alerts, recentAlerts = notification_data)
-
+    return render_template('patientDashboard.html')    
 
 if (__name__) == '__main__':
     app.run(host="0.0.0.0", port=5001, debug=True)
